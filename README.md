@@ -1,204 +1,120 @@
-# Employee Salary Prediction Using Machine Learning
+# Employee Salary Prediction
 
-<p align="center">
-  <strong>Income Classification Using Supervised Machine Learning</strong>
-</p>
+An educational machine-learning project that classifies Adult Census records into two annual-income groups: `<=50K` and `>50K`. This is binary classification, not exact salary regression. The original K-Nearest Neighbors (KNN), Logistic Regression, and Multi-Layer Perceptron (MLP) algorithms remain part of the project.
 
-<p align="center">
-  Python · Pandas · Scikit-learn · Jupyter Notebook · Classification
-</p>
+> **Responsible use:** This educational project uses demographic and employment-related data. It must not be used to make actual hiring, employment, or compensation decisions. Model results can reflect data limitations and historical inequities.
 
----
+## Dataset and features
 
-## Project Overview
+`adult.csv` is the project dataset and is kept at the repository root. It contains 48,842 records and 15 columns, including `income`, the target. Input fields include age, workclass, final weight (`fnlwgt`), education, marital status, occupation, relationship, race, gender, capital gains/losses, hours worked per week, and native country.
 
-**Employee Salary Prediction** is a supervised machine learning project that classifies whether an individual's annual income is above $50,000 or at most $50,000 based on demographic and employment-related attributes.
+The original notebook removes the redundant text `education` column and retains `educational-num`; the upgraded pipeline follows that choice. It keeps valid rows and all remaining categories, including less frequent categories. Categorical `?` markers are treated as missing: a most-frequent imputer handles them, followed by one-hot encoding with unknown categories ignored. Numerical features are median-imputed and standardized. Every transform is fitted within its model pipeline on training data only.
 
-The project uses the Adult Census Income dataset to explore data preprocessing, feature engineering, classification algorithms, and model performance evaluation.
+## Workflow and models
 
-Three machine learning models are compared: K-Nearest Neighbors (KNN), Logistic Regression, and Multi-Layer Perceptron (MLP).
+`employee_salary/modeling.py` contains reusable dataset validation, a stratified 80/20 split (random state `42`), a `ColumnTransformer` preprocessing pipeline, model construction, and metric evaluation. The models are KNN, Logistic Regression, and MLP. Evaluation reports accuracy, `>50K` precision/recall/F1, balanced accuracy, confusion matrices (label order `<=50K`, `>50K`), classification reports, and ROC-AUC when probability/decision scores are available.
 
-## Project Objectives
+## Installation and execution
 
-- Explore and preprocess census income data.
-- Handle missing or unknown categorical values.
-- Encode categorical features for machine learning.
-- Apply feature scaling and split the dataset.
-- Train multiple classification models.
-- Compare predictive performance using accuracy.
-- Identify the best-performing model among those evaluated.
-
-## Dataset Information
-
-**Dataset:** Adult Census Income
-
-The dataset contains 48,842 records and 15 columns, including the target variable.
-
-### Input Features
-
-| Category | Features |
-|---|---|
-| Personal information | Age, education, marital status |
-| Employment information | Workclass, occupation, hours per week |
-| Financial information | Capital gain, capital loss |
-| Other attributes | Relationship, race, gender, native country |
-
-Additional dataset columns include `fnlwgt` and `educational-num`.
-
-### Target Variable
-
-The model predicts one of two income categories:
-
-- `<=50K` — Annual income at or below $50,000
-- `>50K` — Annual income above $50,000
-
-**Note:** This is a binary income classification task, not a system that predicts an exact salary amount.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Pandas | Data loading and preprocessing |
-| NumPy | Numerical operations |
-| Scikit-learn | Machine learning models and evaluation |
-| Matplotlib | Data visualization |
-| Jupyter Notebook | Development and experimentation |
-
-## Machine Learning Workflow
-
-```mermaid
-flowchart TD
-    A[Adult Census Income Dataset] --> B[Data Exploration]
-    B --> C[Data Cleaning]
-    C --> D[Categorical Feature Encoding]
-    D --> E[Feature Scaling]
-    E --> F[Train-Test Split]
-    F --> G[Model Training]
-    G --> H[KNN]
-    G --> I[Logistic Regression]
-    G --> J[MLP]
-    H --> K[Model Evaluation]
-    I --> K
-    J --> K
-    K --> L[Accuracy Comparison]
-```
-
-## Data Preprocessing
-
-The project follows these preprocessing steps:
-
-1. Load the dataset using Pandas.
-2. Inspect the dataset structure and attributes.
-3. Handle missing or unknown categorical values.
-4. Encode categorical variables using label encoding.
-5. Separate input features from the target variable.
-6. Apply Min-Max scaling.
-7. Split the dataset into training and testing subsets.
-
-The processed data is then used to train and evaluate classification models.
-
-## Machine Learning Models
-
-### K-Nearest Neighbors (KNN)
-
-KNN is a distance-based classification algorithm that predicts a sample's class using nearby training examples.
-
-**Reported accuracy: 82.69%**
-
-### Logistic Regression
-
-Logistic Regression is a statistical classification algorithm that estimates the probability of belonging to a particular class.
-
-**Reported accuracy: 82.73%**
-
-### Multi-Layer Perceptron (MLP)
-
-MLP is a feedforward neural network capable of learning nonlinear relationships between input features and the target variable.
-
-**Reported accuracy: 85.18%**
-
-## Model Performance Comparison
-
-| Model | Reported Accuracy |
-|---|---:|
-| K-Nearest Neighbors | 82.69% |
-| Logistic Regression | 82.73% |
-| **Multi-Layer Perceptron** | **85.18%** |
-
-The Multi-Layer Perceptron achieved the highest reported accuracy among the three evaluated models.
-
-These results reflect the project's recorded experiment and should not be interpreted as a guarantee of performance on new datasets.
-
-## Installation and Execution
-
-### Prerequisites
-
-- Python 3
-- Jupyter Notebook
-- pip
-
-### Step 1: Clone the repository
+Use Python 3.10 or later. From the repository root:
 
 ```bash
-git clone https://github.com/sivakumar9867/Employee-Salary-Prediction.git
-cd Employee-Salary-Prediction
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-### Step 2: Install dependencies
+Train and evaluate the models against the included dataset:
 
 ```bash
-pip install -r requirements.txt
+python -m scripts.train_evaluate
 ```
 
-### Step 3: Start Jupyter Notebook
+To use a different CSV with the same schema and target labels:
+
+```bash
+python -m scripts.train_evaluate --data path/to/adult.csv
+```
+
+Run the notebook by launching Jupyter from the repository root and opening `Employee_salary_Prediction.ipynb`:
 
 ```bash
 jupyter notebook
 ```
 
-### Step 4: Run the notebook
+It uses the same reusable validation, preprocessing, split, and evaluation code as the script.
 
-Open `Employee_salary_Prediction.ipynb` and execute the cells in order.
+Run the tests with:
 
-Keep `adult.csv` in the repository's root directory so the notebook can load the dataset using its existing relative path.
-
-## Project Structure
-
-```text
-Employee-Salary-Prediction/
-│
-├── Employee_salary_Prediction.ipynb
-├── adult.csv
-├── requirements.txt
-└── README.md
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
 ```
 
-## Learning Outcomes
+## Upgraded pipeline results
 
-Through this project, I practiced:
+The following results were generated by running the script on all 48,842 records. The test set contains 9,769 stratified records (fixed random state `42`). Precision, recall, and F1 are for the positive `>50K` class. These metrics are a single hold-out evaluation, not a guarantee of future performance.
 
-- Exploratory data analysis.
-- Cleaning and preparing structured datasets.
-- Encoding categorical features.
-- Feature scaling and dataset splitting.
-- Training supervised classification algorithms.
-- Comparing machine learning models using accuracy.
-- Working with Python and Scikit-learn in Jupyter Notebook.
+| Model | Accuracy | Precision | Recall | F1-score | Balanced accuracy | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| K-Nearest Neighbors | 83.88% | 68.37% | 60.74% | 64.33% | 75.95% | 85.57% |
+| Logistic Regression | 85.23% | 73.79% | 59.37% | 65.80% | 76.37% | 90.36% |
+| Multi-Layer Perceptron | 85.83% | 74.64% | 61.80% | 67.62% | 77.60% | 91.04% |
 
-## Limitations and Future Improvements
+Confusion matrices use label order `<=50K`, `>50K`, so each matrix is `[[TN, FP], [FN, TP]]`:
 
-- Evaluate precision, recall, F1-score, and confusion matrices in addition to accuracy.
-- Review potential data leakage in preprocessing and validation.
-- Use cross-validation and hyperparameter tuning.
-- Investigate class imbalance and fairness across demographic groups.
-- Explore feature importance and model explainability.
-- Consider a simple prediction interface after validating the model.
+| Model | Confusion matrix |
+|---|---|
+| K-Nearest Neighbors | `[[6774, 657], [918, 1420]]` |
+| Logistic Regression | `[[6938, 493], [950, 1388]]` |
+| Multi-Layer Perceptron | `[[6940, 491], [893, 1445]]` |
 
-Because the dataset contains demographic attributes, model outputs may reflect historical biases. This project is intended for educational experimentation and should not be used to make real-world employment or compensation decisions.
+Class-wise precision / recall / F1 from the classification reports:
 
----
+| Model | Class | Precision | Recall | F1-score | Support |
+|---|---|---:|---:|---:|---:|
+| K-Nearest Neighbors | `<=50K` | 88.07% | 91.16% | 89.59% | 7,431 |
+| K-Nearest Neighbors | `>50K` | 68.37% | 60.74% | 64.33% | 2,338 |
+| Logistic Regression | `<=50K` | 87.96% | 93.37% | 90.58% | 7,431 |
+| Logistic Regression | `>50K` | 73.79% | 59.37% | 65.80% | 2,338 |
+| Multi-Layer Perceptron | `<=50K` | 88.60% | 93.39% | 90.93% | 7,431 |
+| Multi-Layer Perceptron | `>50K` | 74.64% | 61.80% | 67.62% | 2,338 |
 
-<p align="center">
-  <strong>Exploring Machine Learning, Data Science, and Predictive Analytics.</strong>
-</p>
+The new results may differ from the original notebook because its row filtering, label encoding, scaling, and preprocessing flow have been replaced with training-only imputation, one-hot encoding, scaling, and a stratified split.
+
+### Historical original-experiment baseline
+
+These are the recorded accuracies from the original notebook, not results from the upgraded pipeline:
+
+| Original algorithm | Historical accuracy |
+|---|---:|
+| K-Nearest Neighbors | 82.69% |
+| Logistic Regression | 82.73% |
+| Multi-Layer Perceptron | 85.18% |
+
+## Repository structure
+
+```text
+employee_salary/
+  __init__.py
+  modeling.py
+scripts/
+  train_evaluate.py
+tests/
+  test_modeling.py
+.github/workflows/
+  tests.yml
+Employee_salary_Prediction.ipynb
+adult.csv
+requirements.txt
+requirements-dev.txt
+```
+
+GitHub Actions runs the pytest suite on pushes and pull requests. The tests use small synthetic data for schema, validation, preprocessing, unseen categories, reproducible splitting, predictions, and metric output checks.
+
+## Limitations
+
+The dataset is imbalanced, reflects historical data, and contains sensitive demographic attributes. Aggregate scores do not establish fairness or suitability for individual decisions; recall for the `>50K` class is lower than for `<=50K`. The project is for learning classification workflows only, not for estimating an individual's salary or guiding employment-related decisions.
